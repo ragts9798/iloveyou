@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Princess ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Quicksand',system-ui,-apple-system,sans-serif;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(rgba(255,77,109,0.08) 1px,transparent 1px),
+    linear-gradient(180deg,#ffe6ec,#fff);
+  background-size:24px 24px,cover;
+  color:#444;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* LOCK */
+.lock{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.lock input{
+  padding:12px 16px;
+  border-radius:18px;
+  border:2px solid #ff4d6d;
+  font-size:1rem;
+  margin-top:10px;
+  text-align:center;
+}
+
+.lock button{
+  margin-top:15px;
+  padding:12px 30px;
+  border:none;
+  border-radius:26px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(255,77,109,.35);
+}
+
+.hint{font-size:.9rem;color:#777;margin-top:8px}
+
+#content{display:none}
+
+/* SECTIONS */
+.section{
+  min-height:100vh;
+  padding:70px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+h1{
+  color:#ff4d6d;
+  font-size:2.4rem;
+  text-shadow:0 4px 10px rgba(255,77,109,.25);
+}
+
+.subtitle{
+  font-size:1.1rem;
+  color:#666;
+  max-width:700px;
+}
+
+.scroll-hint{
+  margin-top:30px;
+  animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(8px)}
+}
+
+/* EDITS */
+.edit-box{
+  background:#fff;
+  border-radius:28px;
+  padding:18px;
+  box-shadow:0 14px 35px rgba(255,77,109,.25);
+  margin:25px 0;
+  width:90%;
+  max-width:720px;
+}
+
+.edit-title{
+  font-size:1.3rem;
+  margin-bottom:10px;
+  color:#ff4d6d;
+}
+
+video{
+  width:100%;
+  border-radius:22px;
+}
+
+/* BALLOONS */
+.balloon{
+  position:fixed;
+  bottom:-120px;
+  font-size:32px;
+  animation:floatUp 8s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1}
+  100%{transform:translateY(-140vh);opacity:0}
+}
+
+footer{
+  padding:40px 25px;
+  font-size:.95rem;
+  white-space:pre-line;
+  line-height:1.7;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div class="lock" id="lock">
+  <h1> For Vani ❤️</h1>
+  <p>Enter password</p>
+  <input id="pass" type="password" placeholder="password">
+  <button onclick="unlock()">Unlock 🎀</button>
+  <div class="hint">hint: first nickname</div>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+  <audio id="bgm" src="mygirl.mp3" loop></audio>
+
+
+<div class="section">
+  <h1>Happy Sweet 16 My Princess ❤️</h1>
+  <p class="subtitle">
+    HAPPY BIRTHDAYYYYYY Finally my baccha is 16!!!!! 
+    i love you i love you i love you i love you i love you i love you
+  </p>
+  <div class="scroll-hint">⬇ scroll down my love ⬇</div>
+</div>
+
+<!-- 16 EDIT SECTIONS -->
+<script>
+const titles = [
+  "i love you my darling",
+  "i love you mera baccha",
+  "i love you my princess",
+  "i love you my girl",
+  "i love you my Golgappa",
+  "i love you m'lady",
+  "i love you my sweetie",
+  "i love you my teddy bear",
+  "i love you my baby",
+  "i love you vani"
+];
+</script>
+
+<!-- edits injected -->
+<div id="edits"></div>
+
+<footer>
+Happy Birthday, my dearest darling, my princess, my golgappa, my love ❤️  
+Aaj ka din bahut bahut zyada special hai, kyunki aaj meri favourite golgappa duniya mein aayi thi 😌
+ i pray for the best of your health, aap khush rahe, aur apni smile kabhi lose na kare. I can never be grateful enough to god or to you (well you yourself are a godess but hehe).. 
+ i dont know how many times i have said it but i feel so lucky and so so blessed to have you with me like wow you are really the best thing that has ever happened to me and 
+ i hope ki our bond gets stronger and stronget i cant imagine a life without you my love.. darling its your day.. i hope you enjoy it to the fullest and have a great time! mera baccha bada ho gya hai.....
+  happy swwet 16 sweetie, regardless of how old you get you are and always will be my baccha 
+   I love you bahut zyada. Aaj bhi, kal bhi, hamesha.  
+  — your raghav 🍦❤️
+</footer>
+
+</div>
+
+<script>
+const PASSWORD="golgappa";
+
+function unlock(){
+  if(pass.value.trim().toLowerCase()===PASSWORD){
+    lock.style.display="none";
+    content.style.display="block";
+    spawnBalloons();
+
+    const music = document.getElementById("bgm");
+    music.volume = 0.7;
+    music.play();
+  }
+}
+
+
+/* edits */
+const edits=document.getElementById("edits");
+titles.forEach((t,i)=>{
+  edits.innerHTML+=`
+  <div class="section">
+    <div class="edit-box">
+      <div class="edit-title">${t}</div>
+      <video controls playsinline src="edit${i+1}.mp4"></video>
+    </div>
+  </div>`;
+});
+
+/* reveal on scroll */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add("show");
+  });
+},{threshold:0.2});
+
+document.querySelectorAll(".section").forEach(s=>observer.observe(s));
+
+/* balloons */
+function spawnBalloons(){
+  setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="balloon";
+    b.innerHTML=Math.random()>0.5?"🎈":"🎀";
+    b.style.left=Math.random()*100+"vw";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),8000);
+  },1200);
+}
+// handle bgm pause + resume with videos
+document.addEventListener("play", function (e) {
+  if (e.target.tagName === "VIDEO") {
+    const music = document.getElementById("bgm");
+    if (music && !music.paused) {
+      music.pause();
+    }
+  }
+}, true);
+
+document.addEventListener("ended", function (e) {
+  if (e.target.tagName === "VIDEO") {
+    const music = document.getElementById("bgm");
+    if (music && music.paused) {
+      music.play();
+    }
+  }
+}, true);
+
+</script>
+
+</body>
+</html>
